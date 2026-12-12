@@ -6,6 +6,8 @@ __pycache__/
 .venv/
 venv/
 env/
+# Large raw dataset
+dataset/*.csv
 
 # Environment variables
 .env
