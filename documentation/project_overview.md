@@ -2,171 +2,146 @@
 
 ## 1. Project Overview
 
-This project aims to help campus management identify buildings that require priority energy conservation inspections.
-
-The campus consists of 50 buildings with different sizes, purposes and electricity consumption patterns. The facilities manager can inspect a maximum of five buildings. Our team uses electricity meter readings to identify which buildings should be inspected first.
+This project provides campus management with an evidence-based shortlist of up to five buildings for priority energy inspection. It compares electricity intensity among eligible buildings of the same standardized building type. A higher relative intensity is an inspection signal, not proof of waste or a guaranteed source of savings.
 
 ## 2. Problem Statement
 
-Campus management faces difficulty in identifying buildings that consume unusually high amounts of electricity.
+Campus management needs a fair way to identify buildings whose electricity use merits further investigation. Ranking by total consumption alone can favor larger buildings, while comparing buildings with different functions can overlook differences in operating needs.
 
-Selecting buildings based only on total electricity consumption can lead to unfair comparisons because larger buildings naturally require more electricity. Different building types also have different operating requirements.
-
-The dataset contains duplicate records, missing values, inconsistent categories and invalid electricity readings. These issues can affect the accuracy of the analysis.
-
-The challenge is to clean the data, compare similar buildings fairly and recommend up to five buildings for priority inspection using reliable evidence.
+The source data also contains repeated deliveries, missing values, inconsistent categories, and invalid electricity readings. The project reconciles and documents these issues, then uses valid readings and same-type peer comparisons to inform inspection priorities.
 
 ## 3. Business Objectives
 
-- Understand electricity consumption across campus buildings.
-- Identify and resolve data quality issues.
-- Compare buildings based on floor area and valid reading hours.
-- Identify buildings with higher energy intensity than similar buildings.
-- Recommend up to five buildings for priority inspection.
-- Support management in planning energy conservation activities.
+- Describe campus electricity consumption and data quality.
+- Preserve a traceable, repeatable cleaning and validation process.
+- Calculate Q4 2025 energy intensity using valid reading hours.
+- Compare each eligible building with the median intensity for its building type.
+- Recommend up to five buildings for further inspection.
+- Provide reproducible Python analysis and independent SQL verification.
+- Prepare verified data for the team's final Power BI visuals.
 
 ## 4. Key Stakeholders
 
-| Stakeholder | Responsibility |
+| Stakeholder | Interest |
 |---|---|
-| Campus Management | Reviews findings and allocates resources |
-| Facilities Manager | Selects buildings for inspection |
-| Maintenance Team | Conducts physical inspections and investigates possible issues |
-| Energy Management Team | Monitors electricity consumption and conservation opportunities |
-| Data Analysis Team | Processes data, validates results and provides recommendations |
+| Campus management | Reviews evidence and allocates resources |
+| Facilities manager | Plans and prioritizes building inspections |
+| Maintenance team | Investigates building systems and meter issues |
+| Energy management team | Monitors energy use and evaluates possible conservation measures |
+| Project team | Cleans, analyzes, verifies, and communicates the results collaboratively |
 
 ## 5. Dataset Overview
 
 | Parameter | Details |
 |---|---|
-| Dataset | UC01_Campus_Energy_Unclean_888k.csv |
-| Total received records | 888,000 |
-| Number of columns | 11 |
-| Total buildings | 50 |
-| Building categories | 5 |
-| Data period | 02 January 2024 to 31 December 2025 |
-| Analysis frequency | Hourly |
-| Ranking period | October to December 2025 |
-| Maximum buildings for inspection | 5 |
+| Source | `dataset/UC01_Campus_Energy_Unclean_888k.csv` |
+| Raw delivered records | 888,000 |
+| Repeated deliveries | 12,000 exact repeated deliveries |
+| Distinct readings after deduplication | 876,000 |
+| Source columns | 11 |
+| Buildings | 50 (`BLD001`–`BLD050`) |
+| Standardized building types | 5: Academic, Residence, Administration, Library, Recreation |
+| Full archive | 2024-01-02 through 2025-12-31, hourly |
+| Benchmarking window | 2025-10-01 through 2025-12-31, inclusive |
+| Expected Q4 hours per building | 2,208 |
+| Inspection capacity | Up to 5 buildings |
 
-Each raw record represents a delivered meter reading. A unique meter_reading_id represents one electricity reading for a building at a particular hour.
+Each delivered record represents an hourly meter reading. Deduplication retains one reading per `meter_reading_id`; the duplicate audit found 12,000 exact repeated deliveries and no conflicting duplicates.
 
-The available data includes building details, floor area, electricity consumption, occupancy count, outdoor temperature, meter status and source batch.
+For Q4 2025, the 110,400 distinct readings comprise 109,628 Primary-valid readings and 772 invalid energy readings: 552 blank, 110 `UNKNOWN`, and 110 negative readings. These invalid readings are excluded from Primary energy totals and valid-hour counts.
 
 ## 6. Project Scope
 
-### In Scope
+### In scope
 
-- Data profiling and quality assessment
-- Data cleaning and duplicate resolution
-- Monthly electricity consumption analysis
-- Building type comparisons
-- Hourly consumption pattern analysis
-- Energy intensity calculation
-- Valid reading coverage analysis
-- Priority building ranking
-- SQL and Python result verification
-- Data visualization and recommendations
+- Data profiling, validation, duplicate reconciliation, and cleaning traceability
+- Monthly consumption and building-type analysis
+- Q4 2025 coverage and valid-hour eligibility
+- Primary and `OK`-only energy intensity and ranking
+- Same-building-type median peer comparison
+- SQL–Python result verification
+- Power BI data handover, findings, and recommendations
 
-### Out of Scope
+### Out of scope
 
-- Physical inspection of buildings
-- Installation of electrical equipment
-- Real-time energy monitoring
-- Electricity bill calculation
-- Confirmation of actual energy savings
+- Physical building or equipment inspections
+- Real-time monitoring or equipment installation
+- Electricity tariff and bill analysis
+- Causal attribution of high intensity
+- Confirmed energy savings or financial savings estimates
 
-## 7. Key Performance Indicators
+## 7. Key Performance Indicators and Formulas
 
-| KPI | Purpose |
+| KPI | Definition |
 |---|---|
-| Total Energy Consumption | Measures electricity usage in kWh |
-| Valid Reading Coverage | Measures the reliability of available readings |
-| Average Hourly Energy Intensity | Measures electricity consumption per square metre per valid hour |
-| Peer Median Intensity | Represents the middle intensity value of eligible buildings of the same type |
-| Peer Relative Ratio | Compares a building's intensity with its peer median |
-| Priority Ranking | Identifies buildings requiring further investigation |
+| Valid reading coverage | `valid hours / 2,208 expected Q4 hours × 100` |
+| Building energy intensity | `sum of valid Q4 energy (kWh) / (floor area (m²) × valid hours)` |
+| Same-type peer median | Median of eligible building-level intensities for the same standardized building type |
+| Peer ratio | `building energy intensity / same-type peer median intensity` |
+| Priority rank | Eligible buildings sorted by descending full-precision peer ratio before display rounding |
 
-## 8. Building Selection Criteria
+Primary and `OK`-only peer medians are calculated separately from the eligible buildings in each track. A peer ratio above `1.0` means the building's measured intensity is above its same-type median; it does not establish why.
 
-The latest complete quarter from 01 October 2025 to 31 December 2025 is considered for building selection.
+## 8. Q4 Eligibility, Methodology, and Verified Results
 
-Each building has 2,208 expected hourly readings during this period.
+The analysis window is **2025-10-01 through 2025-12-31**, inclusive. Each building has 2,208 expected hourly readings and must have at least **1,988 valid hours** to be eligible. This threshold is `90.0362%` of expected hours, displayed as `90.04%`.
 
-The following rules are used for selecting buildings.
+- **Primary:** includes nonnegative numeric readings with meter status `OK` or `ESTIMATED`.
+- **OK-only sensitivity:** includes nonnegative numeric readings with status `OK` only; it excludes `ESTIMATED` readings.
+- Blank, `UNKNOWN`, and negative energy readings are excluded from energy sums and valid-hour counts in both tracks.
+- Each track uses its own eligible set and same-building-type median baseline.
+- Ranking uses full-precision ratios before rounded values are displayed.
 
-1. Resolve repeated meter readings.
-2. Consider valid nonnegative electricity readings under the documented meter status rules.
-3. Include buildings with at least 90% valid reading coverage.
-4. Calculate average hourly energy intensity.
-5. Compare each building with the median intensity of its building type.
-6. Rank eligible buildings in descending order of their peer relative ratio.
-7. Select a maximum of five buildings for inspection.
+All 50 buildings meet the 1,988-hour threshold in both tracks. The verified Primary top five and their `OK`-only sensitivity results are:
 
-### Calculation Methods
+| Primary rank | Building | Type | Primary peer ratio | Above same-type median | OK-only rank | OK-only peer ratio |
+|---:|---|---|---:|---:|---:|---:|
+| 1 | `BLD007` | Academic | 1.239745 | 23.97% | 2 | 1.220846 |
+| 2 | `BLD041` | Library | 1.221648 | 22.16% | 1 | 1.221153 |
+| 3 | `BLD019` | Academic | 1.188868 | 18.89% | 3 | 1.186233 |
+| 4 | `BLD033` | Administration | 1.159293 | 15.93% | 4 | 1.157536 |
+| 5 | `BLD050` | Recreation | 1.012018 | 1.20% | 5 | 1.012018 |
 
-**Valid Reading Coverage (%)**
+Both tracks identify the same five buildings. Excluding estimated readings changes the order of the first two: `BLD041` ranks first and `BLD007` second in `OK`-only. The SQL–Python verification report records zero metric differences and zero rank mismatches across the 50-building tracks.
 
-Valid Reading Hours / Expected Reading Hours × 100
+The displayed ratios are rounded; the rankings are based on full-precision values. The reported rows match the [verified top-five comparison CSV](../python/outputs/priority_inspection_top5_comparison.csv) and [findings report](findings.md).
 
-**Average Hourly Energy Intensity**
+These are inspection priorities, not findings of energy waste. In particular, `BLD050` is only 1.20% above its peer median, so its placement should be interpreted with that small difference in mind.
 
-Total Valid Energy Consumption / (Floor Area × Valid Reading Hours)
+## 9. Success Criteria and Current Status
 
-**Peer Relative Ratio**
-
-Building Energy Intensity / Median Energy Intensity of the Same Building Type
-
-A peer relative ratio greater than 1 indicates that a building consumes more electricity per square metre per valid hour than its peer median.
-
-## 9. Success Criteria
-
-The project will be considered successful when the following conditions are satisfied.
-
-- All 888,000 received records are accounted for.
-- Duplicate readings are prevented from affecting consumption totals.
-- Missing and invalid measurements are documented.
-- Every shortlisted building meets the minimum 90% coverage requirement.
-- SQL and Python results agree on key measurements and rankings.
-- A maximum of five eligible buildings are recommended.
-- Each recommendation is supported by measurable evidence.
-- The analysis produces consistent results when executed again using the original dataset.
+- **Record reconciliation:** 888,000 received records are accounted for as 12,000 exact repeated deliveries and 876,000 distinct readings.
+- **Data quality:** Cleaning rules, invalid readings, and coverage are documented.
+- **Eligibility:** All 50 buildings meet the minimum in both analysis tracks.
+- **Cross-check:** SQL and Python rankings and metrics agree for both 50-building tracks.
+- **Inspection shortlist:** No more than five eligible buildings are recommended, with ratios and peer baselines reported.
+- **Independent reproducibility:** A successful clean-ZIP rerun by a second team member is still pending; see the [clean-ZIP rerun procedure](../reports/clean_zip_rerun_procedure.md).
+- **Power BI deliverable:** The four official visuals and saved `.pbix` are still pending; see the [Power BI data handover](../reports/power_bi_data_handover.md).
 
 ## 10. Tools and Technologies
 
 | Technology | Purpose |
 |---|---|
-| Python | Data processing and automation |
-| Pandas | Data cleaning and analysis |
-| NumPy | Numerical calculations |
-| SQL | Data storage, querying and validation |
-| Matplotlib and Seaborn | Data visualization |
+| Python, pandas, NumPy | Data cleaning, analysis, and ranking |
+| MySQL 8.0 | Independent SQL analysis and validation |
+| Power BI | Final project visualizations; creation remains pending |
 | GitHub | Version control and team collaboration |
+
+The team will create the four official visuals in Power BI: Monthly kWh, Peer Intensity, Hourly Usage Profile, and Building Coverage. The verified source CSVs and field definitions are listed in the [Power BI data handover](../reports/power_bi_data_handover.md).
 
 ## 11. Expected Business Value
 
-- Helps management prioritize building inspections.
-- Supports better utilization of maintenance resources.
-- Identifies potential energy conservation opportunities.
-- Improves understanding of campus electricity consumption.
-- Supports evidence-based decision making.
-- Provides a repeatable approach for future energy assessments.
+The analysis can help facilities teams focus limited inspection capacity, direct attention to meter and data-quality issues, and identify buildings for further investigation. Any conservation opportunity or benefit must be assessed and measured after an on-site review; this analysis does not claim realized or guaranteed savings.
 
-## 12. Project Limitations
+## 12. Limitations
 
-Higher energy intensity may be influenced by occupancy, operating hours, equipment usage and weather conditions.
+The peer ratio does not adjust for occupancy, weather, operating schedules, equipment mix, or building-specific conditions. A higher ratio cannot establish waste, its cause, or achievable savings. Facilities teams should validate meter quality and operational context on site before deciding on interventions, then use follow-up measurements to assess any outcomes. The dataset does not include electricity tariffs, inspection results, or intervention impacts.
 
-The dataset does not provide electricity tariffs, physical inspection results or the impact of previous conservation activities.
+## 13. Project Deliverables and References
 
-Therefore, a higher ranking indicates a need for further investigation. Actual energy wastage and financial savings can only be confirmed through additional assessment.
-
-## 13. Expected Deliverables
-
-- Data quality report
-- Documented cleaning rules
-- Repeatable Python processing pipeline
-- SQL analysis and validation queries
-- Energy consumption visualizations
-- Building inspection shortlist
-- Business recommendations
-- Final project presentation
+- Data-quality rules, validation, and duplicate reconciliation are maintained in the project documentation and [data_quality/](../data_quality/).
+- Python cleaning, analysis, and ranking outputs are preserved under [python/outputs/](../python/outputs/).
+- SQL queries, exports, and the verification summary are documented in the [SQL verification report](../sql/sql_verification_report.md).
+- Verified findings and operational recommendations are in [findings.md](findings.md); calculation and execution details are in [methodology.md](methodology.md).
+- The [presentation outline](../reports/presentation_outline.md) and [final handover checklist](../reports/final_handover_checklist.md) are available.
+- The Power BI report and visuals, and the independent second-member rerun, remain pending as noted above.
