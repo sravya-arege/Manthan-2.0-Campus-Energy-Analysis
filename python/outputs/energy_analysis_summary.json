@@ -1,0 +1,22 @@
+{
+  "q4_2025_expected_hours_per_building": 2208,
+  "minimum_eligibility_hours": 1988,
+  "total_buildings": 50,
+  "eligible_buildings_primary": 50,
+  "eligible_buildings_ok_only": 50,
+  "min_valid_hours_primary": 2078,
+  "max_valid_hours_primary": 2208,
+  "min_valid_hours_ok_only": 2078,
+  "max_valid_hours_ok_only": 2208,
+  "bld050_valid_hours_primary": 2116,
+  "bld050_valid_hours_ok_only": 2116,
+  "q4_total_energy_kwh_primary": 4149516.05,
+  "q4_total_energy_kwh_ok_only": 4107200.25,
+  "q4_total_energy_kwh_estimated": 42315.8,
+  "generated_files": {
+    "monthly_energy_summary_csv": "python\\outputs\\monthly_energy_summary.csv",
+    "building_valid_hour_coverage_csv": "python\\outputs\\building_valid_hour_coverage_q4_2025.csv",
+    "building_energy_intensity_csv": "python\\outputs\\building_energy_intensity_q4_2025.csv",
+    "building_type_peer_comparison_csv": "python\\outputs\\building_type_peer_comparison_q4_2025.csv"
+  }
+}
