@@ -1,0 +1,344 @@
+{
+  "dataset_path": "dataset\\UC01_Campus_Energy_Unclean_888k.csv",
+  "total_rows": 888000,
+  "p99_valid_energy_kwh": 97.79,
+  "per_column_missing_or_sentinel": {
+    "record_id": 0,
+    "meter_reading_id": 0,
+    "building_id": 0,
+    "building_type": 0,
+    "reading_time": 0,
+    "floor_area_sqm": 0,
+    "occupancy_count": 1781,
+    "outdoor_temp_c": 895,
+    "energy_kwh": 5338,
+    "meter_status": 0,
+    "source_batch": 0
+  },
+  "status_vs_energy_cross_tab": [
+    {
+      "meter_status": "OK",
+      "energy_category": "valid_nonnegative",
+      "count": 872900
+    },
+    {
+      "meter_status": "ESTIMATED",
+      "energy_category": "valid_nonnegative",
+      "count": 8869
+    },
+    {
+      "meter_status": "MISSING",
+      "energy_category": "blank",
+      "count": 4446
+    },
+    {
+      "meter_status": "OK",
+      "energy_category": "negative",
+      "count": 893
+    },
+    {
+      "meter_status": "OK",
+      "energy_category": "non_numeric",
+      "count": 892
+    }
+  ],
+  "invalid_energy_breakdown": {
+    "blank_count": 4446,
+    "non_numeric_count": 892,
+    "negative_count": 893,
+    "total_invalid_energy_rows": 6231,
+    "invalid_energy_in_first_deliveries": 6132,
+    "invalid_energy_in_repeated_deliveries": 99,
+    "by_building_and_issue": [
+      {
+        "building_id": "BLD001",
+        "issue": "negative_energy",
+        "count": 147
+      },
+      {
+        "building_id": "BLD001",
+        "issue": "non_numeric_energy",
+        "count": 150
+      },
+      {
+        "building_id": "BLD009",
+        "issue": "blank_energy",
+        "count": 743
+      },
+      {
+        "building_id": "BLD009",
+        "issue": "negative_energy",
+        "count": 149
+      },
+      {
+        "building_id": "BLD009",
+        "issue": "non_numeric_energy",
+        "count": 148
+      },
+      {
+        "building_id": "BLD017",
+        "issue": "blank_energy",
+        "count": 735
+      },
+      {
+        "building_id": "BLD017",
+        "issue": "negative_energy",
+        "count": 150
+      },
+      {
+        "building_id": "BLD017",
+        "issue": "non_numeric_energy",
+        "count": 149
+      },
+      {
+        "building_id": "BLD025",
+        "issue": "blank_energy",
+        "count": 742
+      },
+      {
+        "building_id": "BLD026",
+        "issue": "negative_energy",
+        "count": 149
+      },
+      {
+        "building_id": "BLD026",
+        "issue": "non_numeric_energy",
+        "count": 148
+      },
+      {
+        "building_id": "BLD034",
+        "issue": "blank_energy",
+        "count": 739
+      },
+      {
+        "building_id": "BLD034",
+        "issue": "negative_energy",
+        "count": 148
+      },
+      {
+        "building_id": "BLD034",
+        "issue": "non_numeric_energy",
+        "count": 150
+      },
+      {
+        "building_id": "BLD042",
+        "issue": "blank_energy",
+        "count": 742
+      },
+      {
+        "building_id": "BLD042",
+        "issue": "negative_energy",
+        "count": 150
+      },
+      {
+        "building_id": "BLD042",
+        "issue": "non_numeric_energy",
+        "count": 147
+      },
+      {
+        "building_id": "BLD050",
+        "issue": "blank_energy",
+        "count": 745
+      }
+    ]
+  },
+  "inconsistent_building_type_ids": [],
+  "inconsistent_floor_area_ids": [],
+  "validation_rules": [
+    {
+      "rule_id": "DQ-01",
+      "rule_name": "Missing or Sentinel Values",
+      "description": "Detects blank, whitespace-only, or sentinel tokens (e.g., N/A, UNKNOWN) in any column.",
+      "validation_logic": "cell.strip().upper() in {'', 'NA', 'N/A', 'NULL', 'NONE', 'NAN', 'UNKNOWN', '-', '--'}",
+      "affected_records": 8007,
+      "affected_pct": 0.9017,
+      "severity": "MEDIUM",
+      "recommended_action": "Retain raw value; treat energy_kwh missing/sentinel as invalid for primary intensity metrics and track covariate missingness separately."
+    },
+    {
+      "rule_id": "DQ-02",
+      "rule_name": "Blank Energy Readings",
+      "description": "Detects records where energy_kwh is empty or whitespace-only.",
+      "validation_logic": "energy_kwh.strip() == ''",
+      "affected_records": 4446,
+      "affected_pct": 0.5007,
+      "severity": "HIGH",
+      "recommended_action": "Exclude from primary energy_kwh aggregation and valid-hour counts; preserve row for auditability."
+    },
+    {
+      "rule_id": "DQ-03",
+      "rule_name": "Non-Numeric Energy Readings",
+      "description": "Detects non-empty energy_kwh values that fail numeric conversion (e.g., 'UNKNOWN').",
+      "validation_logic": "energy_kwh.strip() != '' AND pd.to_numeric(energy_kwh, errors='coerce').isna()",
+      "affected_records": 892,
+      "affected_pct": 0.1005,
+      "severity": "HIGH",
+      "recommended_action": "Record original token and parsed NaN with reason 'non_numeric_energy'; exclude from primary energy calculations."
+    },
+    {
+      "rule_id": "DQ-04",
+      "rule_name": "Negative Energy Readings",
+      "description": "Detects physically invalid negative electricity consumption readings.",
+      "validation_logic": "numeric(energy_kwh) < 0",
+      "affected_records": 893,
+      "affected_pct": 0.1006,
+      "severity": "HIGH",
+      "recommended_action": "Record original value and reason 'negative_energy'; exclude from primary energy calculation and valid-hour eligibility."
+    },
+    {
+      "rule_id": "DQ-05",
+      "rule_name": "Invalid or Missing Timestamps",
+      "description": "Detects blank or unparseable reading_time values.",
+      "validation_logic": "reading_time.strip() == '' OR pd.to_datetime(reading_time, errors='coerce').isna()",
+      "affected_records": 0,
+      "affected_pct": 0.0,
+      "severity": "CRITICAL",
+      "recommended_action": "Quarantine records with invalid timestamps; cannot assign to hourly time series."
+    },
+    {
+      "rule_id": "DQ-06",
+      "rule_name": "Non-Hourly Aligned Timestamps",
+      "description": "Checks whether valid timestamps fall exactly on the hour (MM=00, SS=00).",
+      "validation_logic": "reading_time.minute != 0 OR reading_time.second != 0",
+      "affected_records": 0,
+      "affected_pct": 0.0,
+      "severity": "MEDIUM",
+      "recommended_action": "Inspect sub-hourly timestamps before hourly aggregation."
+    },
+    {
+      "rule_id": "DQ-07",
+      "rule_name": "Invalid Building Identifier Format",
+      "description": "Checks that building_id is non-empty and matches canonical BLD### format.",
+      "validation_logic": "building_id.strip() == '' OR NOT regex('^BLD\\d{3}$')",
+      "affected_records": 0,
+      "affected_pct": 0.0,
+      "severity": "CRITICAL",
+      "recommended_action": "Standardize or quarantine unrecognized building identifiers."
+    },
+    {
+      "rule_id": "DQ-08",
+      "rule_name": "Inconsistent Building Metadata",
+      "description": "Verifies that each building_id has a single consistent canonical building_type and floor_area_sqm across all records.",
+      "validation_logic": "nunique(canonical_building_type) > 1 OR nunique(floor_area_sqm) > 1 per building_id",
+      "affected_records": 0,
+      "affected_pct": 0.0,
+      "severity": "HIGH",
+      "recommended_action": "Reconcile master building dimension table before intensity normalization."
+    },
+    {
+      "rule_id": "DQ-09",
+      "rule_name": "Invalid or Missing Floor Area",
+      "description": "Detects missing, non-numeric, or non-positive floor_area_sqm values.",
+      "validation_logic": "floor_area_sqm blank OR non-numeric OR <= 0",
+      "affected_records": 0,
+      "affected_pct": 0.0,
+      "severity": "CRITICAL",
+      "recommended_action": "Floor area is the denominator for kWh/m2; impute from verified building master or exclude building."
+    },
+    {
+      "rule_id": "DQ-10",
+      "rule_name": "Invalid or Missing Occupancy Count",
+      "description": "Detects missing, non-numeric, negative, or fractional occupancy_count values.",
+      "validation_logic": "occupancy_count blank OR non-numeric OR < 0 OR non-integer",
+      "affected_records": 1781,
+      "affected_pct": 0.2006,
+      "severity": "LOW",
+      "recommended_action": "Preserve primary energy readings; treat occupancy_count as NULL/NaN in covariate correlation analysis."
+    },
+    {
+      "rule_id": "DQ-11",
+      "rule_name": "Invalid or Missing Outdoor Temperature",
+      "description": "Detects blank, non-numeric (e.g., 'N/A'), or physically implausible outdoor_temp_c (< -50 or > 60 C).",
+      "validation_logic": "outdoor_temp_c blank OR non-numeric OR < -50 OR > 60",
+      "affected_records": 895,
+      "affected_pct": 0.1008,
+      "severity": "LOW",
+      "recommended_action": "Preserve primary energy readings; record parsed NaN and reason 'missing_or_invalid_temp' for weather normalization."
+    },
+    {
+      "rule_id": "DQ-12",
+      "rule_name": "Non-Canonical Building Type Formatting",
+      "description": "Detects leading/trailing spaces or non-standard casing in building_type (e.g., 'academic ', 'RESIDENCE').",
+      "validation_logic": "building_type != canonical_title_case(building_type.strip().lower())",
+      "affected_records": 9155,
+      "affected_pct": 1.031,
+      "severity": "MEDIUM",
+      "recommended_action": "Trim spaces and standardize case to canonical Title Case before peer-group comparisons."
+    },
+    {
+      "rule_id": "DQ-13",
+      "rule_name": "Unexpected Building Types",
+      "description": "Detects building_type values outside the canonical 5-type campus taxonomy.",
+      "validation_logic": "building_type.strip().lower() NOT IN {'academic', 'residence', 'administration', 'library', 'recreation'}",
+      "affected_records": 0,
+      "affected_pct": 0.0,
+      "severity": "HIGH",
+      "recommended_action": "Map or escalate uncategorized building types before peer benchmarking."
+    },
+    {
+      "rule_id": "DQ-14",
+      "rule_name": "Unexpected Meter Status Values",
+      "description": "Detects meter_status values outside {'OK', 'ESTIMATED', 'MISSING'} or with whitespace/case drift.",
+      "validation_logic": "meter_status NOT IN {'OK', 'ESTIMATED', 'MISSING'}",
+      "affected_records": 0,
+      "affected_pct": 0.0,
+      "severity": "HIGH",
+      "recommended_action": "Standardize or investigate unrecognized meter status codes."
+    },
+    {
+      "rule_id": "DQ-15",
+      "rule_name": "Duplicate meter_reading_id Deliveries",
+      "description": "Detects all rows involved in duplicated meter_reading_id values (both original and repeated deliveries).",
+      "validation_logic": "meter_reading_id.strip().duplicated(keep=False)",
+      "affected_records": 24000,
+      "affected_pct": 2.7027,
+      "severity": "HIGH",
+      "recommended_action": "Retain first delivery per unique reading and separate repeated deliveries (see duplicate_check.py)."
+    },
+    {
+      "rule_id": "DQ-16",
+      "rule_name": "Extra Building-Hour Combinations",
+      "description": "Detects excess rows beyond the first occurrence of each (building_id, reading_time) pair.",
+      "validation_logic": "(building_id, parsed_reading_time).duplicated(keep='first')",
+      "affected_records": 12000,
+      "affected_pct": 1.3514,
+      "severity": "HIGH",
+      "recommended_action": "Reconcile against meter_reading_id duplicates to verify whether extra rows are exact replays or conflicting readings."
+    },
+    {
+      "rule_id": "DQ-17",
+      "rule_name": "MISSING Status with Non-Blank/Valid Energy",
+      "description": "Detects records marked meter_status='MISSING' that unexpectedly contain numeric energy values.",
+      "validation_logic": "meter_status == 'MISSING' AND energy_kwh is valid numeric >= 0",
+      "affected_records": 0,
+      "affected_pct": 0.0,
+      "severity": "MEDIUM",
+      "recommended_action": "Audit meter status assignment; treat MISSING status conservatively."
+    },
+    {
+      "rule_id": "DQ-18",
+      "rule_name": "OK or ESTIMATED Status with Invalid Energy",
+      "description": "Detects records marked OK or ESTIMATED whose energy_kwh is blank, non-numeric, or negative.",
+      "validation_logic": "meter_status IN {'OK', 'ESTIMATED'} AND (energy_kwh blank OR non-numeric OR < 0)",
+      "affected_records": 1785,
+      "affected_pct": 0.201,
+      "severity": "HIGH",
+      "recommended_action": "Do not trust meter_status alone; explicitly validate numeric energy_kwh >= 0 before inclusion."
+    },
+    {
+      "rule_id": "DQ-19",
+      "rule_name": "Upper-Tail Energy Readings (> P99)",
+      "description": "Flags valid nonnegative energy_kwh readings above the 99th percentile (97.79 kWh) for awareness only. High readings may reflect genuine high-load buildings.",
+      "validation_logic": "energy_kwh >= 0 AND energy_kwh > 97.7900",
+      "affected_records": 8811,
+      "affected_pct": 0.9922,
+      "severity": "INFO",
+      "recommended_action": "DO NOT exclude automatically; retain in primary analysis and investigate during building benchmarking."
+    }
+  ],
+  "exception_report": {
+    "path": "data_quality\\exception_report.csv",
+    "row_count": 8899
+  },
+  "validation_rules_csv": "data_quality\\outputs\\validation_rules_summary.csv"
+}
