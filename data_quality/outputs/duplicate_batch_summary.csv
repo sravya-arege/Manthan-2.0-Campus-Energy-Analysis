@@ -1,0 +1,5 @@
+source_batch,delivery_role,reading_year,record_count
+CAMPUS_2024,first_delivery,2024,438000
+CAMPUS_2025,first_delivery,2025,438000
+REPLAY_Q4_2025,repeated_delivery,2024,6086
+REPLAY_Q4_2025,repeated_delivery,2025,5914

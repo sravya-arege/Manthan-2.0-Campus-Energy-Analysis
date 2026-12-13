@@ -1,0 +1,125 @@
+{
+  "dataset_path": "dataset\\UC01_Campus_Energy_Unclean_888k.csv",
+  "delivery_identifier_column": "record_id",
+  "reading_identifier_column": "meter_reading_id",
+  "batch_label_column": "source_batch",
+  "business_comparison_fields": [
+    "building_id",
+    "building_type",
+    "reading_time",
+    "floor_area_sqm",
+    "occupancy_count",
+    "outdoor_temp_c",
+    "energy_kwh",
+    "meter_status"
+  ],
+  "counts": {
+    "raw_records": 888000,
+    "repeated_deliveries": 12000,
+    "distinct_readings": 876000,
+    "max_deliveries_per_meter_reading_id": 2,
+    "reconciliation_check_raw_minus_repeated_equals_distinct": true
+  },
+  "business_field_comparison_for_repeated_deliveries": {
+    "all_8_fields_exact_raw_match": 12000,
+    "all_8_fields_exact_raw_conflict": 0,
+    "all_8_fields_normalized_match": 12000,
+    "per_field_match_summary": {
+      "building_id": {
+        "exact_raw_match_count": 12000,
+        "exact_raw_mismatch_count": 0,
+        "normalized_match_count": 12000,
+        "normalized_mismatch_count": 0
+      },
+      "building_type": {
+        "exact_raw_match_count": 12000,
+        "exact_raw_mismatch_count": 0,
+        "normalized_match_count": 12000,
+        "normalized_mismatch_count": 0
+      },
+      "reading_time": {
+        "exact_raw_match_count": 12000,
+        "exact_raw_mismatch_count": 0,
+        "normalized_match_count": 12000,
+        "normalized_mismatch_count": 0
+      },
+      "floor_area_sqm": {
+        "exact_raw_match_count": 12000,
+        "exact_raw_mismatch_count": 0,
+        "normalized_match_count": 12000,
+        "normalized_mismatch_count": 0
+      },
+      "occupancy_count": {
+        "exact_raw_match_count": 12000,
+        "exact_raw_mismatch_count": 0,
+        "normalized_match_count": 12000,
+        "normalized_mismatch_count": 0
+      },
+      "outdoor_temp_c": {
+        "exact_raw_match_count": 12000,
+        "exact_raw_mismatch_count": 0,
+        "normalized_match_count": 12000,
+        "normalized_mismatch_count": 0
+      },
+      "energy_kwh": {
+        "exact_raw_match_count": 12000,
+        "exact_raw_mismatch_count": 0,
+        "normalized_match_count": 12000,
+        "normalized_mismatch_count": 0
+      },
+      "meter_status": {
+        "exact_raw_match_count": 12000,
+        "exact_raw_mismatch_count": 0,
+        "normalized_match_count": 12000,
+        "normalized_mismatch_count": 0
+      }
+    }
+  },
+  "natural_key_verification": {
+    "building_id_reading_time_conflicts_within_distinct_readings": 0,
+    "building_id_reading_time_extra_rows_in_raw": 12000,
+    "identical_8_business_fields_among_distinct_meter_reading_ids": 0
+  },
+  "batch_traceability": {
+    "first_deliveries_by_source_batch": {
+      "CAMPUS_2024": 438000,
+      "CAMPUS_2025": 438000
+    },
+    "repeated_deliveries_by_source_batch": {
+      "REPLAY_Q4_2025": 12000
+    },
+    "original_batches_that_were_replayed": {
+      "CAMPUS_2024": 6086,
+      "CAMPUS_2025": 5914
+    },
+    "repeated_deliveries_by_reading_year": {
+      "2024": 6086,
+      "2025": 5914
+    },
+    "repeated_deliveries_in_q4_2025": 1490
+  },
+  "energy_reconciliation_on_distinct_readings": {
+    "distinct_readings": 876000,
+    "valid_nonnegative_readings": 869868,
+    "valid_ok_readings": 861108,
+    "valid_estimated_readings": 8760,
+    "invalid_or_exceptional_readings": 6132,
+    "invalid_breakdown": {
+      "blank": 4380,
+      "non_numeric": 876,
+      "negative": 876
+    },
+    "reconciliation_check_valid_plus_invalid_equals_distinct": true
+  },
+  "energy_breakdown_on_repeated_deliveries": {
+    "repeated_deliveries": 12000,
+    "valid_nonnegative": 11901,
+    "blank": 66,
+    "non_numeric": 16,
+    "negative": 17
+  },
+  "generated_files": {
+    "duplicate_sample_pairs_csv": "data_quality\\outputs\\duplicate_sample_pairs.csv",
+    "duplicate_batch_summary_csv": "data_quality\\outputs\\duplicate_batch_summary.csv"
+  }
+}
