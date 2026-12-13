@@ -8,7 +8,7 @@ This project provides campus management with an evidence-based shortlist of up t
 
 Campus management needs a fair way to identify buildings whose electricity use merits further investigation. Ranking by total consumption alone can favor larger buildings, while comparing buildings with different functions can overlook differences in operating needs.
 
-The source data also contains repeated deliveries, missing values, inconsistent categories, and invalid electricity readings. The project reconciles and documents these issues, then uses valid readings and same-type peer comparisons to inform inspection priorities.
+The source data contains repeated deliveries, missing values, inconsistent categories, and invalid electricity readings. The project reconciles and documents these issues, then uses valid readings and same-type peer comparisons to inform inspection priorities.
 
 ## 3. Business Objectives
 
@@ -18,7 +18,7 @@ The source data also contains repeated deliveries, missing values, inconsistent 
 - Compare each eligible building with the median intensity for its building type.
 - Recommend up to five buildings for further inspection.
 - Provide reproducible Python analysis and independent SQL verification.
-- Prepare verified data for the team's final Power BI visuals.
+- Present the verified analysis through Power BI and supporting documentation.
 
 ## 4. Key Stakeholders
 
@@ -29,6 +29,8 @@ The source data also contains repeated deliveries, missing values, inconsistent 
 | Maintenance team | Investigates building systems and meter issues |
 | Energy management team | Monitors energy use and evaluates possible conservation measures |
 | Project team | Cleans, analyzes, verifies, and communicates the results collaboratively |
+
+Individual team-member roles have not yet been confirmed; no member-specific responsibilities are claimed here.
 
 ## 5. Dataset Overview
 
@@ -46,7 +48,9 @@ The source data also contains repeated deliveries, missing values, inconsistent 
 | Expected Q4 hours per building | 2,208 |
 | Inspection capacity | Up to 5 buildings |
 
-Each delivered record represents an hourly meter reading. Deduplication retains one reading per `meter_reading_id`; the duplicate audit found 12,000 exact repeated deliveries and no conflicting duplicates.
+The original CSV is excluded from Git because of its size. Obtain the authoritative file separately and verify SHA-256 `82f8310c8b075728a5fade9abfba6391a993101dfede625a66717cde54437652` before rerunning the pipeline.
+
+Each delivered record represents an hourly meter reading. Deduplication retains one reading per `meter_reading_id`; the duplicate audit found 12,000 exact repeated deliveries and no conflicting duplicates. The audit output retains aggregate reconciliation and a sample of replay pairs; it does not contain a full row-level export for all repeated deliveries.
 
 For Q4 2025, the 110,400 distinct readings comprise 109,628 Primary-valid readings and 772 invalid energy readings: 552 blank, 110 `UNKNOWN`, and 110 negative readings. These invalid readings are excluded from Primary energy totals and valid-hour counts.
 
@@ -60,7 +64,7 @@ For Q4 2025, the 110,400 distinct readings comprise 109,628 Primary-valid readin
 - Primary and `OK`-only energy intensity and ranking
 - Same-building-type median peer comparison
 - SQL–Python result verification
-- Power BI data handover, findings, and recommendations
+- Power BI visualization and findings handover
 
 ### Out of scope
 
@@ -111,12 +115,14 @@ These are inspection priorities, not findings of energy waste. In particular, `B
 ## 9. Success Criteria and Current Status
 
 - **Record reconciliation:** 888,000 received records are accounted for as 12,000 exact repeated deliveries and 876,000 distinct readings.
-- **Data quality:** Cleaning rules, invalid readings, and coverage are documented.
+- **Data quality:** Cleaning rules, invalid readings, and coverage are documented; a full replay-pair trace is not exported.
 - **Eligibility:** All 50 buildings meet the minimum in both analysis tracks.
 - **Cross-check:** SQL and Python rankings and metrics agree for both 50-building tracks.
 - **Inspection shortlist:** No more than five eligible buildings are recommended, with ratios and peer baselines reported.
-- **Independent reproducibility:** A successful clean-ZIP rerun by a second team member is still pending; see the [clean-ZIP rerun procedure](../reports/clean_zip_rerun_procedure.md).
-- **Power BI deliverable:** The four official visuals and saved `.pbix` are still pending; see the [Power BI data handover](../reports/power_bi_data_handover.md).
+- **Independent reproducibility:** A successful clean-ZIP rerun by a second team member is still pending.
+- **Power BI files:** The PBIX and four required PNG exports are present in [`visualizations/`](../visualizations/) on `main`.
+- **Power BI acceptance:** Measures, filters, relationships, and interactions still require Power BI Desktop verification. A full-dashboard preview is not present.
+- **Presentation and roles:** A final `.pptx` and confirmed individual team roles are pending; no presentation outline is currently included.
 
 ## 10. Tools and Technologies
 
@@ -124,10 +130,10 @@ These are inspection priorities, not findings of energy waste. In particular, `B
 |---|---|
 | Python, pandas, NumPy | Data cleaning, analysis, and ranking |
 | MySQL 8.0 | Independent SQL analysis and validation |
-| Power BI | Final project visualizations; creation remains pending |
+| Power BI | PBIX and four required PNG exports are in `main`; model measures, filters, relationships, and interactions have not been independently verified in Power BI Desktop |
 | GitHub | Version control and team collaboration |
 
-The team will create the four official visuals in Power BI: Monthly kWh, Peer Intensity, Hourly Usage Profile, and Building Coverage. The verified source CSVs and field definitions are listed in the [Power BI data handover](../reports/power_bi_data_handover.md).
+The four exported visuals are Monthly Electricity Consumption, Building vs Peer Median, Average Hourly Electricity Usage, and Building Data Coverage. Their source data is under `python/outputs/`; calculated field definitions are described in [methodology.md](methodology.md).
 
 ## 11. Expected Business Value
 
@@ -139,9 +145,10 @@ The peer ratio does not adjust for occupancy, weather, operating schedules, equi
 
 ## 13. Project Deliverables and References
 
-- Data-quality rules, validation, and duplicate reconciliation are maintained in the project documentation and [data_quality/](../data_quality/).
+- Data-quality rules, validation, and duplicate reconciliation are maintained in [data_quality/](../data_quality/).
 - Python cleaning, analysis, and ranking outputs are preserved under [python/outputs/](../python/outputs/).
 - SQL queries, exports, and the verification summary are documented in the [SQL verification report](../sql/sql_verification_report.md).
 - Verified findings and operational recommendations are in [findings.md](findings.md); calculation and execution details are in [methodology.md](methodology.md).
-- The [presentation outline](../reports/presentation_outline.md) and [final handover checklist](../reports/final_handover_checklist.md) are available.
-- The Power BI report and visuals, and the independent second-member rerun, remain pending as noted above.
+- The project README provides setup guidance; no separate presentation outline or handover checklist is currently included.
+- The PBIX and four PNG exports are under [visualizations/](../visualizations/). The dashboard preview, final `.pptx`, confirmed team roles, and second-member rerun evidence are not yet available.
+- The official `Campus_Energy.pdf` problem statement was not found in the repository during this audit; exact PDF-specific compliance remains unverified.
