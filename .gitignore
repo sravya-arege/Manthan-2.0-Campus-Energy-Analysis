@@ -9,6 +9,9 @@ env/
 # Large raw dataset
 dataset/*.csv
 
+# Large generated intermediate datasets (reproducible via python/data_cleaning.py)
+python/outputs/datasets/*.csv
+
 # Environment variables
 .env
 
