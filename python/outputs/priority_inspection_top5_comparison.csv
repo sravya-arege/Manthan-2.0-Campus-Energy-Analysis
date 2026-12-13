@@ -1,0 +1,6 @@
+building_id,building_type,floor_area_sqm,valid_hours_primary,coverage_pct_primary,total_energy_kwh_primary,energy_intensity_kwh_per_sqm_hr_primary,peer_baseline_kwh_per_sqm_hr_primary,peer_ratio_primary,pct_vs_peer_baseline_primary,rank_primary,valid_hours_ok_only,coverage_pct_ok_only,total_energy_kwh_ok_only,energy_intensity_kwh_per_sqm_hr_ok_only,peer_baseline_kwh_per_sqm_hr_ok_only,peer_ratio_ok_only,pct_vs_peer_baseline_ok_only,rank_ok_only,rank_shift_ok_minus_primary
+BLD007,Academic,7633,2208,100.0,88939.35,0.00527715,0.00434658,1.214093,21.41,1,2116,95.8333,84120.69,0.00520825,0.00435099,1.197027,19.7,1,0
+BLD041,Library,5379,2208,100.0,78427.04,0.00660336,0.0056244,1.174056,17.41,2,2208,100.0,78427.04,0.00660336,0.00563677,1.17148,17.15,2,0
+BLD019,Academic,7361,2208,100.0,82250.21,0.00506059,0.00434658,1.164269,16.43,3,2208,100.0,82250.21,0.00506059,0.00435099,1.16309,16.31,3,0
+BLD033,Administration,8527,2208,100.0,78121.37,0.0041493,0.00365018,1.136737,13.67,4,2208,100.0,78121.37,0.0041493,0.00364851,1.137258,13.73,4,0
+BLD050,Recreation,2950,2116,95.8333,40549.91,0.00649609,0.00642685,1.010773,1.08,5,2116,95.8333,40549.91,0.00649609,0.00641763,1.012226,1.22,5,0
