@@ -1,0 +1,13 @@
+stage,scope,record_count,pct_of_raw,notes
+1_raw_records,Full CSV (2024-01-02 to 2025-12-31),888000,100.0,Original immutable CSV rows across all batches
+2_repeated_deliveries_excluded,REPLAY_Q4_2025,12000,1.3514,Exact 8-field replays of existing meter_reading_id
+3_distinct_readings_retained,Full Archive (2024-2025),876000,98.6486,First delivery per unique meter_reading_id
+4_full_valid_primary_readings,Full Archive (2024-2025),869868,97.9581,Numeric energy_kwh >= 0 with status OK or ESTIMATED
+5_full_valid_ok_only_readings,Full Archive (2024-2025),861108,96.9716,Sensitivity subset: numeric energy_kwh >= 0 with status OK
+6_full_estimated_readings,Full Archive (2024-2025),8760,0.9865,Included in primary analysis; excluded in OK-only sensitivity
+7_full_invalid_energy_readings,Full Archive (2024-2025),6132,0.6905,"Blank, non-numeric UNKNOWN, or negative energy_kwh"
+8_q4_2025_distinct_readings,Q4 2025 (2025-10-01 to 2025-12-31),110400,12.4324,"50 buildings x 2,208 scheduled hours"
+9_q4_2025_valid_primary_readings,Q4 2025 (2025-10-01 to 2025-12-31),109628,12.3455,Primary Q4 2025 benchmarking numerator/denominator hours
+10_q4_2025_valid_ok_only_readings,Q4 2025 (2025-10-01 to 2025-12-31),108524,12.2212,OK-only Q4 2025 sensitivity hours
+11_q4_2025_estimated_readings,Q4 2025 (2025-10-01 to 2025-12-31),1104,0.1243,Estimated Q4 2025 readings included in primary analysis
+12_q4_2025_invalid_energy_readings,Q4 2025 (2025-10-01 to 2025-12-31),772,0.0869,Invalid Q4 2025 readings excluded from intensity sums/hours

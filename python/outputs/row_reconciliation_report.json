@@ -1,0 +1,96 @@
+{
+  "raw_dataset_sha256": "82f8310c8b075728a5fade9abfba6391a993101dfede625a66717cde54437652",
+  "checks": {
+    "raw_minus_repeated_equals_distinct": true,
+    "full_valid_plus_invalid_equals_distinct": true,
+    "full_ok_plus_estimated_equals_valid": true,
+    "q4_valid_plus_invalid_equals_q4_distinct": true,
+    "q4_ok_plus_estimated_equals_q4_valid": true
+  },
+  "stages": [
+    {
+      "stage": "1_raw_records",
+      "scope": "Full CSV (2024-01-02 to 2025-12-31)",
+      "record_count": 888000,
+      "pct_of_raw": 100.0,
+      "notes": "Original immutable CSV rows across all batches"
+    },
+    {
+      "stage": "2_repeated_deliveries_excluded",
+      "scope": "REPLAY_Q4_2025",
+      "record_count": 12000,
+      "pct_of_raw": 1.3514,
+      "notes": "Exact 8-field replays of existing meter_reading_id"
+    },
+    {
+      "stage": "3_distinct_readings_retained",
+      "scope": "Full Archive (2024-2025)",
+      "record_count": 876000,
+      "pct_of_raw": 98.6486,
+      "notes": "First delivery per unique meter_reading_id"
+    },
+    {
+      "stage": "4_full_valid_primary_readings",
+      "scope": "Full Archive (2024-2025)",
+      "record_count": 869868,
+      "pct_of_raw": 97.9581,
+      "notes": "Numeric energy_kwh >= 0 with status OK or ESTIMATED"
+    },
+    {
+      "stage": "5_full_valid_ok_only_readings",
+      "scope": "Full Archive (2024-2025)",
+      "record_count": 861108,
+      "pct_of_raw": 96.9716,
+      "notes": "Sensitivity subset: numeric energy_kwh >= 0 with status OK"
+    },
+    {
+      "stage": "6_full_estimated_readings",
+      "scope": "Full Archive (2024-2025)",
+      "record_count": 8760,
+      "pct_of_raw": 0.9865,
+      "notes": "Included in primary analysis; excluded in OK-only sensitivity"
+    },
+    {
+      "stage": "7_full_invalid_energy_readings",
+      "scope": "Full Archive (2024-2025)",
+      "record_count": 6132,
+      "pct_of_raw": 0.6905,
+      "notes": "Blank, non-numeric UNKNOWN, or negative energy_kwh"
+    },
+    {
+      "stage": "8_q4_2025_distinct_readings",
+      "scope": "Q4 2025 (2025-10-01 to 2025-12-31)",
+      "record_count": 110400,
+      "pct_of_raw": 12.4324,
+      "notes": "50 buildings x 2,208 scheduled hours"
+    },
+    {
+      "stage": "9_q4_2025_valid_primary_readings",
+      "scope": "Q4 2025 (2025-10-01 to 2025-12-31)",
+      "record_count": 109628,
+      "pct_of_raw": 12.3455,
+      "notes": "Primary Q4 2025 benchmarking numerator/denominator hours"
+    },
+    {
+      "stage": "10_q4_2025_valid_ok_only_readings",
+      "scope": "Q4 2025 (2025-10-01 to 2025-12-31)",
+      "record_count": 108524,
+      "pct_of_raw": 12.2212,
+      "notes": "OK-only Q4 2025 sensitivity hours"
+    },
+    {
+      "stage": "11_q4_2025_estimated_readings",
+      "scope": "Q4 2025 (2025-10-01 to 2025-12-31)",
+      "record_count": 1104,
+      "pct_of_raw": 0.1243,
+      "notes": "Estimated Q4 2025 readings included in primary analysis"
+    },
+    {
+      "stage": "12_q4_2025_invalid_energy_readings",
+      "scope": "Q4 2025 (2025-10-01 to 2025-12-31)",
+      "record_count": 772,
+      "pct_of_raw": 0.0869,
+      "notes": "Invalid Q4 2025 readings excluded from intensity sums/hours"
+    }
+  ]
+}

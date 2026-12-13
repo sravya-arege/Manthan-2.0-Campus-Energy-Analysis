@@ -1,0 +1,72 @@
+{
+  "raw_dataset_path": "dataset\\UC01_Campus_Energy_Unclean_888k.csv",
+  "raw_dataset_sha256": "82f8310c8b075728a5fade9abfba6391a993101dfede625a66717cde54437652",
+  "q4_2025_window": {
+    "start": "2025-10-01 00:00:00",
+    "end": "2025-12-31 23:59:59"
+  },
+  "deduplication": {
+    "raw_records": 888000,
+    "repeated_deliveries_removed": 12000,
+    "repeated_exact_8_field_matches": 12000,
+    "repeated_business_field_conflicts": 0,
+    "distinct_readings_retained": 876000,
+    "raw_by_source_batch": {
+      "CAMPUS_2024": 438000,
+      "CAMPUS_2025": 438000,
+      "REPLAY_Q4_2025": 12000
+    },
+    "distinct_by_source_batch": {
+      "CAMPUS_2024": 438000,
+      "CAMPUS_2025": 438000
+    },
+    "repeated_by_source_batch": {
+      "REPLAY_Q4_2025": 12000
+    }
+  },
+  "full_archive_cleaning_outcomes": {
+    "distinct_readings": 876000,
+    "valid_primary_readings": 869868,
+    "valid_ok_readings": 861108,
+    "valid_estimated_readings": 8760,
+    "invalid_energy_readings": 6132,
+    "energy_reason_breakdown": {
+      "valid_ok": 861108,
+      "valid_estimated": 8760,
+      "blank_energy": 4380,
+      "non_numeric_energy": 876,
+      "negative_energy": 876
+    },
+    "building_type_reason_breakdown": {
+      "unchanged": 866969,
+      "whitespace_and_case_standardized": 5961,
+      "case_standardized": 3070
+    },
+    "occupancy_reason_breakdown": {
+      "valid": 874248,
+      "missing_occupancy": 1752
+    },
+    "temp_reason_breakdown": {
+      "valid": 875121,
+      "non_numeric_temp": 879
+    }
+  },
+  "q4_2025_cleaning_outcomes": {
+    "distinct_q4_readings": 110400,
+    "valid_primary_q4_readings": 109628,
+    "valid_ok_q4_readings": 108524,
+    "valid_estimated_q4_readings": 1104,
+    "invalid_energy_q4_readings": 772,
+    "energy_reason_breakdown": {
+      "valid_ok": 108524,
+      "valid_estimated": 1104,
+      "blank_energy": 552,
+      "non_numeric_energy": 110,
+      "negative_energy": 110
+    }
+  },
+  "generated_datasets": {
+    "deduplicated_cleaned_csv": "python\\outputs\\datasets\\deduplicated_cleaned_campus_energy.csv",
+    "q4_2025_analysis_csv": "python\\outputs\\datasets\\q4_2025_analysis_dataset.csv"
+  }
+}
