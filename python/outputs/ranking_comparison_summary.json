@@ -5,7 +5,7 @@
   "ineligible_count_primary": 0,
   "eligible_count_ok_only": 50,
   "ineligible_count_ok_only": 0,
-  "spearman_rank_correlation_primary_vs_ok_only": 0.937383,
+  "spearman_rank_correlation_primary_vs_ok_only": 0.711885,
   "primary_top_5": [
     {
       "rank": 1,
@@ -16,9 +16,9 @@
       "coverage_pct": 100.0,
       "total_energy_kwh": 88939.35,
       "energy_intensity_kwh_per_sqm_hr": 0.00527715,
-      "peer_baseline_kwh_per_sqm_hr": 0.00434658,
-      "peer_ratio": 1.214093,
-      "pct_vs_peer_baseline": 21.41,
+      "peer_baseline_kwh_per_sqm_hr": 0.00425664,
+      "peer_ratio": 1.239745,
+      "pct_vs_peer_baseline": 23.97,
       "elevated_anomaly_gt10pct": true
     },
     {
@@ -30,9 +30,9 @@
       "coverage_pct": 100.0,
       "total_energy_kwh": 78427.04,
       "energy_intensity_kwh_per_sqm_hr": 0.00660336,
-      "peer_baseline_kwh_per_sqm_hr": 0.0056244,
-      "peer_ratio": 1.174056,
-      "pct_vs_peer_baseline": 17.41,
+      "peer_baseline_kwh_per_sqm_hr": 0.00540529,
+      "peer_ratio": 1.221648,
+      "pct_vs_peer_baseline": 22.16,
       "elevated_anomaly_gt10pct": true
     },
     {
@@ -44,9 +44,9 @@
       "coverage_pct": 100.0,
       "total_energy_kwh": 82250.21,
       "energy_intensity_kwh_per_sqm_hr": 0.00506059,
-      "peer_baseline_kwh_per_sqm_hr": 0.00434658,
-      "peer_ratio": 1.164269,
-      "pct_vs_peer_baseline": 16.43,
+      "peer_baseline_kwh_per_sqm_hr": 0.00425664,
+      "peer_ratio": 1.188868,
+      "pct_vs_peer_baseline": 18.89,
       "elevated_anomaly_gt10pct": true
     },
     {
@@ -58,9 +58,9 @@
       "coverage_pct": 100.0,
       "total_energy_kwh": 78121.37,
       "energy_intensity_kwh_per_sqm_hr": 0.0041493,
-      "peer_baseline_kwh_per_sqm_hr": 0.00365018,
-      "peer_ratio": 1.136737,
-      "pct_vs_peer_baseline": 13.67,
+      "peer_baseline_kwh_per_sqm_hr": 0.00357916,
+      "peer_ratio": 1.159293,
+      "pct_vs_peer_baseline": 15.93,
       "elevated_anomaly_gt10pct": true
     },
     {
@@ -72,15 +72,29 @@
       "coverage_pct": 95.8333,
       "total_energy_kwh": 40549.91,
       "energy_intensity_kwh_per_sqm_hr": 0.00649609,
-      "peer_baseline_kwh_per_sqm_hr": 0.00642685,
-      "peer_ratio": 1.010773,
-      "pct_vs_peer_baseline": 1.08,
+      "peer_baseline_kwh_per_sqm_hr": 0.00641895,
+      "peer_ratio": 1.012018,
+      "pct_vs_peer_baseline": 1.2,
       "elevated_anomaly_gt10pct": false
     }
   ],
   "ok_only_top_5": [
     {
       "rank": 1,
+      "building_id": "BLD041",
+      "building_type": "Library",
+      "floor_area_sqm": 5379,
+      "valid_hours": 2208,
+      "coverage_pct": 100.0,
+      "total_energy_kwh": 78427.04,
+      "energy_intensity_kwh_per_sqm_hr": 0.00660336,
+      "peer_baseline_kwh_per_sqm_hr": 0.00540748,
+      "peer_ratio": 1.221153,
+      "pct_vs_peer_baseline": 22.12,
+      "elevated_anomaly_gt10pct": true
+    },
+    {
+      "rank": 2,
       "building_id": "BLD007",
       "building_type": "Academic",
       "floor_area_sqm": 7633,
@@ -88,23 +102,9 @@
       "coverage_pct": 95.8333,
       "total_energy_kwh": 84120.69,
       "energy_intensity_kwh_per_sqm_hr": 0.00520825,
-      "peer_baseline_kwh_per_sqm_hr": 0.00435099,
-      "peer_ratio": 1.197027,
-      "pct_vs_peer_baseline": 19.7,
-      "elevated_anomaly_gt10pct": true
-    },
-    {
-      "rank": 2,
-      "building_id": "BLD041",
-      "building_type": "Library",
-      "floor_area_sqm": 5379,
-      "valid_hours": 2208,
-      "coverage_pct": 100.0,
-      "total_energy_kwh": 78427.04,
-      "energy_intensity_kwh_per_sqm_hr": 0.00660336,
-      "peer_baseline_kwh_per_sqm_hr": 0.00563677,
-      "peer_ratio": 1.17148,
-      "pct_vs_peer_baseline": 17.15,
+      "peer_baseline_kwh_per_sqm_hr": 0.0042661,
+      "peer_ratio": 1.220846,
+      "pct_vs_peer_baseline": 22.08,
       "elevated_anomaly_gt10pct": true
     },
     {
@@ -116,9 +116,9 @@
       "coverage_pct": 100.0,
       "total_energy_kwh": 82250.21,
       "energy_intensity_kwh_per_sqm_hr": 0.00506059,
-      "peer_baseline_kwh_per_sqm_hr": 0.00435099,
-      "peer_ratio": 1.16309,
-      "pct_vs_peer_baseline": 16.31,
+      "peer_baseline_kwh_per_sqm_hr": 0.0042661,
+      "peer_ratio": 1.186233,
+      "pct_vs_peer_baseline": 18.62,
       "elevated_anomaly_gt10pct": true
     },
     {
@@ -130,9 +130,9 @@
       "coverage_pct": 100.0,
       "total_energy_kwh": 78121.37,
       "energy_intensity_kwh_per_sqm_hr": 0.0041493,
-      "peer_baseline_kwh_per_sqm_hr": 0.00364851,
-      "peer_ratio": 1.137258,
-      "pct_vs_peer_baseline": 13.73,
+      "peer_baseline_kwh_per_sqm_hr": 0.00358459,
+      "peer_ratio": 1.157536,
+      "pct_vs_peer_baseline": 15.75,
       "elevated_anomaly_gt10pct": true
     },
     {
@@ -144,9 +144,9 @@
       "coverage_pct": 95.8333,
       "total_energy_kwh": 40549.91,
       "energy_intensity_kwh_per_sqm_hr": 0.00649609,
-      "peer_baseline_kwh_per_sqm_hr": 0.00641763,
-      "peer_ratio": 1.012226,
-      "pct_vs_peer_baseline": 1.22,
+      "peer_baseline_kwh_per_sqm_hr": 0.00641895,
+      "peer_ratio": 1.012018,
+      "pct_vs_peer_baseline": 1.2,
       "elevated_anomaly_gt10pct": false
     }
   ],

@@ -211,7 +211,7 @@ def compute_q4_coverage_and_intensity(
     )
 
     peer_comparison = peer_primary.merge(peer_ok, on="building_type", how="outer").sort_values(
-        "peer_mean_intensity_primary", ascending=False
+        "peer_median_intensity_primary", ascending=False
     )
 
     return coverage, intensity, peer_comparison
@@ -280,11 +280,11 @@ def run_energy_analysis(
     )
     intensity_with_peer["peer_ratio_primary"] = (
         intensity_with_peer["energy_intensity_primary"]
-        / intensity_with_peer["peer_mean_intensity_primary"]
+        / intensity_with_peer["peer_median_intensity_primary"]
     )
     intensity_with_peer["peer_ratio_ok_only"] = (
         intensity_with_peer["energy_intensity_ok_only"]
-        / intensity_with_peer["peer_mean_intensity_ok_only"]
+        / intensity_with_peer["peer_median_intensity_ok_only"]
     )
     intensity_with_peer.to_csv(intensity_path, index=False)
     peer_df.to_csv(peer_path, index=False)
