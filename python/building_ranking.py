@@ -51,7 +51,6 @@ def build_track_ranking(df: pd.DataFrame, track: str) -> tuple[pd.DataFrame, pd.
     elig_col = f"eligible_{track}"
     energy_col = f"total_energy_kwh_{track}"
     intensity_col = f"energy_intensity_{track}"
-    peer_mean_col = f"peer_mean_intensity_{track}"
     peer_ratio_col = f"peer_ratio_{track}"
 
     eligible_df = df[df[elig_col]].copy()
@@ -64,7 +63,7 @@ def build_track_ranking(df: pd.DataFrame, track: str) -> tuple[pd.DataFrame, pd.
     )
     eligible_df["_full_peer_baseline"] = eligible_df.groupby("building_type")[
         "_full_intensity"
-    ].transform("mean")
+    ].transform("median")
     eligible_df["_full_peer_ratio"] = (
         eligible_df["_full_intensity"] / eligible_df["_full_peer_baseline"]
     )
@@ -179,7 +178,10 @@ def run_building_ranking(
     top5_comp.to_csv(top5_path, index=False)
 
     spearman_corr = float(
-        merged_comp["rank_primary"].corr(merged_comp["rank_ok_only"], method="spearman")
+        merged_comp["rank_primary"].rank().corr(
+            merged_comp["rank_ok_only"].rank(),
+            method="pearson",
+        )
     )
 
     summary = {
